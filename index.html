@@ -58,6 +58,22 @@ function road(x,z,w,d){box(scene,x,-.12,z,w,.18,d,mats.road,false);if(w>=d){box(
 // Compact kampung town: one palm-lined main road, two cross streets and a leafy fringe.
 box(scene,0,-.48,-45,260,.5,430,mats.grass,false);road(0,-45,12,430);
 road(0,-47,150,10);road(0,-133,150,10);road(0,51,110,9);
+// A divided two-way highway with town access junctions, edge lines and guardrails.
+const highwayX=90;box(scene,highwayX,-.12,-45,18,.18,430,mats.road,false);box(scene,highwayX,-.045,-45,.72,.035,430,mat('#d4bb72'),false);
+for(const laneX of [highwayX-4.6,highwayX+4.6]){for(let z=-250;z<170;z+=15)box(scene,laneX,-.025,z,.14,.04,6,mat('#e9e4ce'),false)}
+for(const railX of [highwayX-9.3,highwayX+9.3]){box(scene,railX,.55,-45,.18,.85,420,mat('#a9b0a5'));for(let z=-245;z<165;z+=14)box(scene,railX,.15,z,.28,.3,.2,mat('#757f78'))}
+// Simple paved slip roads tie the highway into the kampung cross streets.
+for(const zz of [-133,51])box(scene,highwayX-17,-.11,zz,34,.18,9,mats.road,false);
+for(const zz of [-133,51]){box(scene,highwayX-29,-.01,zz-3.15,3.2,.035,.15,mat('#e5d9a8'),false);box(scene,highwayX-29,-.01,zz+3.15,3.2,.035,.15,mat('#e5d9a8'),false)}
+// A compact closed race circuit: two straights, two ends and a paved pit lane.
+const trackX=-82,trackNorth=-49,trackSouth=-157,trackSide=33,trackRoad=9;
+for(const z of [trackNorth,trackSouth]){box(scene,trackX,-.12,z,trackSide*2+trackRoad,.18,trackRoad,mats.road,false);box(scene,trackX,-.015,z-trackRoad*.38,trackSide*2+trackRoad,.035,.13,mat('#eee8d6'),false);box(scene,trackX,-.015,z+trackRoad*.38,trackSide*2+trackRoad,.035,.13,mat('#eee8d6'),false)}
+for(const x of [trackX-trackSide,trackX+trackSide]){box(scene,x,-.12,(trackNorth+trackSouth)/2,trackRoad,.18,trackNorth-trackSouth+trackRoad,mats.road,false);box(scene,x-trackRoad*.38,-.015,(trackNorth+trackSouth)/2,.13,.035,trackNorth-trackSouth+trackRoad,mat('#eee8d6'),false);box(scene,x+trackRoad*.38,-.015,(trackNorth+trackSouth)/2,.13,.035,trackNorth-trackSouth+trackRoad,mat('#eee8d6'),false)}
+// Red-and-white kerbs and low safety barriers make the racing layout legible.
+const curbRed=mat('#c75b49'),curbWhite=mat('#eee4cf'),barrierMat=mat('#d8d4c2');
+for(let i=0;i<30;i++){const xx=trackX-trackSide-4+i*2.55;for(const z of [trackNorth-6,trackSouth+6])box(scene,xx,.12,z,1.25,.22,.45,i%2?curbRed:curbWhite,false)}
+for(const x of [trackX-trackSide-5,trackX+trackSide+5])for(let z=trackNorth-2;z<=trackSouth+2;z+=5)box(scene,x,.48,z,.35,.82,2.4,barrierMat,false);
+box(scene,trackX+22,-.105,trackNorth+13,17,.16,5,mat('#626a64'),false);box(scene,trackX+22,-.01,trackNorth+13,16,.035,.13,mat('#f0e7d0'),false);
 // Lane dashes, edge paint and crosswalks lend a readable road scale.
 for(let z=-244;z<170;z+=12)box(scene,0,-.015,z,.15,.035,5,mat('#e5d9a8'),false);
 for(const zz of [-47,-133,51]){for(let i=-4;i<=4;i++)box(scene,i*1.2,-.005,zz-5,.6,.035,1.1,mat('#e7e2ca'),false)}
@@ -93,6 +109,18 @@ function shadeTree(x,z,s=1){cyl(scene,x,1.2*s,z,.24*s,.38*s,2.4*s,mats.trunk,7);
 for(const [x,z] of [[-25,-25],[26,-12],[-25,-72],[28,-95],[-27,-125],[28,-155],[-32,28],[33,82],[-25,100],[25,-201],[-31,-187]])shadeTree(x,z,.85+Math.random()*.3);
 // Flowering bushes along the footpaths
 for(let i=0;i<22;i++){const x=(i%2?1:-1)*(10.5+Math.random()*1.3),z=-205+i*12.5;const b=new THREE.Mesh(new THREE.IcosahedronGeometry(.48,0),mat(i%3?'#5d8a5c':'#d29a71'));b.position.set(x,.55,z);b.scale.y=.8;b.castShadow=true;scene.add(b)}
+// A cheerful roadside crowd at the circuit. Groups mix Malaysians with helmets,
+// shirts and waving poses, while keeping the geometry lightweight.
+function supporter(x,z,shirt,hat='#f2dfc1',wave=false){const g=new THREE.Group();g.position.set(x,.02,z);scene.add(g);cyl(g,0,.85,0,.24,.26,.68,mat(shirt),7);const head=new THREE.Mesh(new THREE.SphereGeometry(.21,8,6),mat('#b77a57'));head.position.y=1.38;g.add(head);const cap=new THREE.Mesh(new THREE.ConeGeometry(.24,.12,8),mat(hat));cap.position.set(0,1.58,0);g.add(cap);for(const sx of [-.13,.13])cyl(g,sx,.23,0,.075,.09,.42,mats.dark,6);if(wave){beam([.18,1.05,0],[.42,1.72,-.05],.045,mat(shirt),6);cyl(g,.44,1.76,-.05,.12,.1,.08,mat('#b77a57'),7)}g.userData.phase=Math.random()*6;return g}
+const supporters=[];
+for(let i=0;i<14;i++){supporters.push(supporter(-72+i*2.55,-64,['#e4bd58','#547f78','#d36b52','#f0e7d8'][i%4],i%3?'#347a70':'#e8d5a4',i%4===0))}
+for(let i=0;i<12;i++){supporters.push(supporter(-58,-139+i*3.2,['#d36b52','#f0dfb4','#6a9b85','#5477ad'][i%4],i%2?'#e6c767':'#f2dfc1',i%5===1))}
+for(let i=0;i<10;i++){supporters.push(supporter(-112+i*2.8,-42,['#5477ad','#d4ad4d','#d36b52','#708d61'][i%4],i%3?'#d85a43':'#e8d5a4',i%3===2))}
+// Circuit grandstand and pit awning.
+box(scene,-82,1.1,-48,26,.18,8,mat('#4c5c58'));for(let z=-51;z<=-45;z+=2.2)for(let x=-94;x<=-70;x+=4.8){box(scene,x,.62,z,.23,1.25,.23,mat('#dad6c2'));cyl(scene,x,1.55,z,.1,.1,.55,mat('#6f7d76'),6)}
+box(scene,-82,3.15,-43,34,.22,3,mat('#dfd8c3'));for(const x of [-96,-82,-68])box(scene,x,1.65,-43,.35,3.1,.35,mat('#7c8c84'))
+// Highway sign and junction marker.
+box(scene,90,5,-112,18,3.8,.25,mat('#4b746b'));box(scene,90,5,-112,17.3,3.1,.28,mat('#e8edc5'));box(scene,90,5,-112,4.6,.55,.08,mat('#3d5c55'))
 function scooterCar(x,z,color){const g=new THREE.Group();g.position.set(x,.4,z);scene.add(g);box(g,0,.5,0,2.5,.8,4,mat(color));box(g,0,1.1,-.15,1.95,.65,2.1,mat('#b7c5b5'));for(const xx of [-1.2,1.2])for(const zz of [-1.3,1.3]){const w=cyl(g,xx,.25,zz,.34,.34,.18,mats.tire,10);w.rotation.z=Math.PI/2}box(g,0,.3,-2.05,.95,.28,.12,mat('#f5dda0'));g.userData.baseZ=z;g.userData.speed=.055+Math.random()*.025;return g}
 const traffic=[scooterCar(2.5,-122,'#d0a557'),scooterCar(-2.6,24,'#547f78'),scooterCar(2.8,-197,'#c97053')];
 function pedestrian(x,z,shirt){const g=new THREE.Group();g.position.set(x,.05,z);scene.add(g);cyl(g,0,.85,0,.22,.23,.62,mat(shirt),7);const head=new THREE.Mesh(new THREE.SphereGeometry(.2,8,6),mat('#b77a57'));head.position.y=1.35;g.add(head);for(const sx of [-.12,.12])cyl(g,sx,.23,0,.075,.09,.42,mats.dark,6);g.userData.phase=Math.random()*6;return g}
@@ -131,6 +159,7 @@ const keymap={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:
 function update(dt){if(!started||paused)return;elapsed+=dt;const accelerating=controls.gas,braking=controls.brake;const profile=bikeModels[selectedModel],max=accelerating?profile.speed:0;if(accelerating)speed=Math.min(max,speed+profile.accel*dt);else speed=Math.max(0,speed-(braking?20:3.5)*dt);if(braking)speed=Math.max(0,speed-12*dt);const steer=(controls.left?-1:0)+(controls.right?1:0);yaw+=steer*dt*(.55+speed*.055)*profile.turn;const drift=Math.sin(yaw)*speed*dt;bikeRoot.position.x+=drift;bikeRoot.position.z-=Math.cos(yaw)*speed*dt;bikeRoot.position.x=THREE.MathUtils.clamp(bikeRoot.position.x,-52,52);bikeRoot.rotation.y=yaw;tilt=THREE.MathUtils.damp(tilt,-steer*Math.min(speed/20,.75),7,dt);bike.rotation.z=tilt;rearWheel.rotation.x-=speed*dt*1.8;frontWheel.rotation.x-=speed*dt*1.8;
  for(const car of traffic){car.position.z+=car.userData.speed*dt*60;if(car.position.z>100)car.position.z=-225}
  walkers.forEach((w,i)=>{w.position.x+=Math.sin(elapsed*.35+w.userData.phase)*dt*.18;w.rotation.y=Math.sin(elapsed*.35+w.userData.phase)*.18});
+supporters.forEach((w,i)=>{w.rotation.y=Math.sin(elapsed*.7+w.userData.phase)*.16;const arm=w.children.find(o=>o.geometry&&o.geometry.type==='CylinderGeometry');if(arm&&i%4===0)arm.rotation.z=Math.sin(elapsed*2+w.userData.phase)*.12});
  if(mission<2&&distTo(destinations[mission])<5.2){if(mission===0){mission=1;showToast('Order picked up! Blue house, down the road.')}else{mission=2;money+=45;updateMoney();showToast('Delivered! RM 45 added to your wallet.')}}refreshMission();
 }
 const look=new THREE.Vector3(),desired=new THREE.Vector3();function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-(frame.last||now))/1000,.04);frame.last=now;update(dt);const forward=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw));desired.set(bikeRoot.position.x-forward.x*7,4.7,bikeRoot.position.z-forward.z*7+0);camera.position.lerp(desired,1-Math.exp(-3.3*dt));look.set(bikeRoot.position.x+forward.x*5,1.1,bikeRoot.position.z+forward.z*5);camera.lookAt(look);camera.fov=THREE.MathUtils.damp(camera.fov,54+speed*.33,2,dt);camera.updateProjectionMatrix();composer.render()}requestAnimationFrame(frame);
