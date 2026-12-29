@@ -97,9 +97,23 @@ function building(x,z,color,roofColor,kind='shop'){
 // Shops on the left; homes, workshop and petrol stop on the right.
 building(-15,-45,'#d59e67','#8d4f3d','shop');building(-15,-89,'#d9c18b','#74584a','shop');building(-15,-137,'#d88358','#8f4e3b','stall');building(-15,4,'#d4a969','#885442','shop');
 building(15,-31,'#d8c5a1','#8c5e46','house');building(15,-75,'#78a89a','#784f43','shop');building(15,-119,'#d4a96f','#88513f','shop');building(15,-171,'#d9c6a0','#785547','house');
-// petrol canopy and pumps
-box(scene,28,4,-38,13,.55,10,mat('#e9ddc2'));for(const x of [23,33])box(scene,x,2,-38,.35,4,.35,mat('#667a71'));box(scene,28,4.35,-38,13,.22,10,mat('#d9664b'));
-for(const z of [-43,-36]){box(scene,25,.8,z,.85,1.6,.65,mat('#d85b43'));box(scene,25,1.67,z,.56,.16,.5,mat('#e8e6d8'))}
+// Petronas-green petrol station, canopy, pumps and minimarket forecourt.
+const petronasGreen=new THREE.MeshStandardMaterial({color:'#008b5a',roughness:.48,metalness:.08});
+const petronasLight=new THREE.MeshStandardMaterial({color:'#82d4a7',roughness:.38,metalness:.12});
+box(scene,28,4,-38,13,.55,10,petronasGreen);for(const x of [23,33])box(scene,x,2,-38,.35,4,.35,mat('#667a71'));
+box(scene,28,4.35,-38,13,.22,10,petronasGreen);
+box(scene,28,4.72,-43,12.2,.68,.12,mat('#edf2df'));
+box(scene,28,4.72,-43.07,5.1,.68,.04,petronasGreen);
+box(scene,28,4.72,-43.12,1.65,.38,.03,petronasLight);
+box(scene,28,4.72,-33,12.2,.68,.12,petronasGreen);
+box(scene,28,3.82,-43.2,5.2,.16,.12,mat('#eaf1dc'));
+for(const z of [-43,-36]){
+ box(scene,25,.8,z,.85,1.6,.65,petronasGreen);box(scene,25,1.67,z,.56,.16,.5,mat('#e8e6d8'));box(scene,25,2.02,z,.28,.06,.58,petronasLight);
+ box(scene,33,.8,z,.85,1.6,.65,petronasGreen);box(scene,33,1.67,z,.56,.16,.5,mat('#e8e6d8'));box(scene,33,2.02,z,.28,.06,.58,petronasLight);
+}
+box(scene,39,2,-38,4.6,4,.28,petronasGreen);box(scene,39,2,-37.82,4.2,3.45,.12,mat('#e9e3cb'));
+box(scene,39,3.35,-37.74,2.3,.34,.09,petronasGreen);box(scene,39,1.1,-37.72,1.45,.9,.09,mat('#86bda6'));
+box(scene,28,5.35,-43.2,2.4,.14,.12,petronasLight);
 // workshop sign and a few roadside details
 box(scene,15,4,-75,6,.55,.25,mat('#e1cd86'));for(const z of [-16,-108,-185]){box(scene,0,.11,z,13,.22,1.1,mat('#8e9a85'),false)}
 function palm(x,z,scale=1){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const trunk=cyl(g,0,2.5*scale,0,.19*scale,.33*scale,5*scale,mats.trunk,7);trunk.rotation.z=-.07;for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const leaf=new THREE.Mesh(new THREE.ConeGeometry(.36*scale,3.5*scale,5),i%2?mats.leaf:mats.leaf2);leaf.position.set(Math.cos(a)*1.25*scale,5.05*scale+Math.sin(i*1.8)*.14,Math.sin(a)*1.25*scale);leaf.rotation.z=-Math.cos(a)*.88;leaf.rotation.x=Math.sin(a)*.9;leaf.castShadow=true;g.add(leaf)}return g}
@@ -111,7 +125,7 @@ for(const [x,z] of [[-25,-25],[26,-12],[-25,-72],[28,-95],[-27,-125],[28,-155],[
 for(let i=0;i<22;i++){const x=(i%2?1:-1)*(10.5+Math.random()*1.3),z=-205+i*12.5;const b=new THREE.Mesh(new THREE.IcosahedronGeometry(.48,0),mat(i%3?'#5d8a5c':'#d29a71'));b.position.set(x,.55,z);b.scale.y=.8;b.castShadow=true;scene.add(b)}
 // A cheerful roadside crowd at the circuit. Groups mix Malaysians with helmets,
 // shirts and waving poses, while keeping the geometry lightweight.
-function supporter(x,z,shirt,hat='#f2dfc1',wave=false){const g=new THREE.Group();g.position.set(x,.02,z);scene.add(g);cyl(g,0,.85,0,.24,.26,.68,mat(shirt),7);const head=new THREE.Mesh(new THREE.SphereGeometry(.21,8,6),mat('#b77a57'));head.position.y=1.38;g.add(head);const cap=new THREE.Mesh(new THREE.ConeGeometry(.24,.12,8),mat(hat));cap.position.set(0,1.58,0);g.add(cap);for(const sx of [-.13,.13])cyl(g,sx,.23,0,.075,.09,.42,mats.dark,6);if(wave){beam([.18,1.05,0],[.42,1.72,-.05],.045,mat(shirt),6);cyl(g,.44,1.76,-.05,.12,.1,.08,mat('#b77a57'),7)}g.userData.phase=Math.random()*6;return g}
+function supporter(x,z,shirt,hat='#f2dfc1',wave=false){const g=new THREE.Group();g.position.set(x,.02,z);scene.add(g);cyl(g,0,.85,0,.24,.26,.68,mat(shirt),7);const head=new THREE.Mesh(new THREE.SphereGeometry(.21,8,6),mat('#b77a57'));head.position.y=1.38;g.add(head);const cap=new THREE.Mesh(new THREE.ConeGeometry(.24,.12,8),mat(hat));cap.position.set(0,1.58,0);g.add(cap);for(const sx of [-.13,.13])cyl(g,sx,.23,0,.075,.09,.42,mats.dark,6);if(wave){beam([.18,1.05,0],[.42,1.72,-.05],.045,mat(shirt),6,g);cyl(g,.44,1.76,-.05,.12,.1,.08,mat('#b77a57'),7)}g.userData.phase=Math.random()*6;return g}
 const supporters=[];
 for(let i=0;i<14;i++){supporters.push(supporter(-72+i*2.55,-64,['#e4bd58','#547f78','#d36b52','#f0e7d8'][i%4],i%3?'#347a70':'#e8d5a4',i%4===0))}
 for(let i=0;i<12;i++){supporters.push(supporter(-58,-139+i*3.2,['#d36b52','#f0dfb4','#6a9b85','#5477ad'][i%4],i%2?'#e6c767':'#f2dfc1',i%5===1))}
@@ -127,9 +141,9 @@ function pedestrian(x,z,shirt){const g=new THREE.Group();g.position.set(x,.05,z)
 const walkers=[pedestrian(-10,-40,'#e8c264'),pedestrian(11,-80,'#699d85'),pedestrian(-10,-128,'#f0ded0'),pedestrian(11,-169,'#d8775f')];
 // Procedural, original 110cc underbone motorcycle. No third-party model assets.
 const bikeRoot=new THREE.Group();scene.add(bikeRoot);const bike=new THREE.Group();bikeRoot.add(bike);const paint=new THREE.MeshStandardMaterial({color:'#d85a43',roughness:.42,metalness:.12});
+function beam(a,b,r,material,radial=7,parent=bike){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r*.7,r,d.length(),radial),material);m.position.copy(A.add(B).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;parent.add(m);return m}
 function wheel(z){const tire=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.22,14),mats.tire);tire.rotation.z=Math.PI/2;tire.position.set(0,.56,z);tire.castShadow=true;bike.add(tire);const rim=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.235,12),mat('#c5bf9e',.35));rim.rotation.z=Math.PI/2;rim.position.set(0,.56,z);bike.add(rim);for(let i=0;i<8;i++){const a=i*Math.PI/4;const spoke=box(bike,0,.56+Math.sin(a)*.25,z+Math.cos(a)*.25,.06,.06,.48,mat('#92988b'));spoke.rotation.x=a}return tire}
 const rearWheel=wheel(.91),frontWheel=wheel(-.99);
-function beam(a,b,r,material,radial=7){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r*.7,r,d.length(),radial),material);m.position.copy(A.add(B).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;bike.add(m);return m}
 beam([0,.64,.91],[0,1.1,.38],.075,mats.dark);beam([0,1.1,.38],[0,.79,-.93],.065,mats.metal);beam([0,.72,.86],[0,.78,-.91],.05,mats.metal);
 const legshield=new THREE.Mesh(new THREE.BoxGeometry(.21,.72,.23),paint);legshield.position.set(0,1.17,-.27);legshield.rotation.x=-.12;legshield.castShadow=true;bike.add(legshield);
 const body=new THREE.Mesh(new THREE.BoxGeometry(.47,.37,.78),paint);body.position.set(0,1.13,.48);body.castShadow=true;bike.add(body);
@@ -142,6 +156,23 @@ beam([0,1.64,-.65],[0,1.64,-1.02],.055,mats.dark);beam([-.48,1.62,-1.06],[.48,1.
 for(const side of [-1,1]){beam([side*.2,1.6,-.72],[side*.57,1.96,-.78],.035,mats.dark);const mirror=new THREE.Mesh(new THREE.CircleGeometry(.14,10),mat('#b8d5ca',.25));mirror.position.set(side*.58,1.99,-.79);mirror.rotation.y=side*.5;bike.add(mirror)}
 // exhaust, rear lamp and stand
 beam([.27,.81,.53],[.36,.73,1.03],.09,mat('#77776b',.38));const tailMaterial=new THREE.MeshStandardMaterial({color:'#ff7663',emissive:'#ff3627',emissiveIntensity:2.8,roughness:.3});const tail=box(bike,0,1.22,.96,.25,.12,.09,tailMaterial);tail.position.z=.94;
+// Petrol attendant and animated refuelling props at the Petronas forecourt.
+const attendant=new THREE.Group();attendant.position.set(31,.05,-39.5);scene.add(attendant);
+cyl(attendant,0,.85,0,.23,.26,.68,mat('#008b5a'),7);
+const attendantHead=new THREE.Mesh(new THREE.SphereGeometry(.22,8,6),mat('#b77a57'));attendantHead.position.y=1.38;attendant.add(attendantHead);
+const attendantCap=new THREE.Mesh(new THREE.ConeGeometry(.24,.12,8),mat('#f0e7d0'));attendantCap.position.y=1.59;attendant.add(attendantCap);
+for(const sx of [-.13,.13])cyl(attendant,sx,.23,0,.075,.09,.42,mat('#263b35'),6);
+const attendantArm=beam([.18,1.05,0],[.44,1.58,-.08],.055,mat('#008b5a'),7,attendant);attendantArm.visible=false;
+const nozzle=beam([.44,1.58,-.08],[.62,1.05,-.55],.045,mat('#202625'),7,attendant);nozzle.visible=false;
+const fuelStream=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,1.15,6),new THREE.MeshStandardMaterial({color:'#91d7ff',emissive:'#55bfff',emissiveIntensity:2,transparent:true,opacity:.82}));fuelStream.position.set(.62,.55,-.55);fuelStream.visible=false;attendant.add(fuelStream);
+let refuelling=false,refuelProgress=0,refuelComplete=false;
+
+const rainCount=700;const rainPositions=new Float32Array(rainCount*3);
+for(let i=0;i<rainCount;i++){rainPositions[i*3]=(Math.random()-.5)*180;rainPositions[i*3+1]=Math.random()*32;rainPositions[i*3+2]=(Math.random()-.5)*180}
+const rainGeometry=new THREE.BufferGeometry();rainGeometry.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));
+const rainMaterial=new THREE.PointsMaterial({color:'#d9f2ef',size:.065,transparent:true,opacity:.58,depthWrite:false});
+const rain=new THREE.Points(rainGeometry,rainMaterial);scene.add(rain);
+
 bikeRoot.position.set(0,0,8);let yaw=0,speed=0,tilt=0;const controls={gas:false,brake:false,left:false,right:false};let mission=0,money=120,paused=false,started=false,elapsed=0;let engineCtx=null,engineOsc=null,engineGain=null;let stuckTime=0,previousX=0,previousZ=0;
 const bikeModels=[{name:'Y15ZR',tag:'SPORT UNDERBONE',description:'Agile and quick off the line.',scale:[1,1,1],speed:20,accel:9,turn:1,accent:'#f2d98e'},{name:'WAVE 125i',tag:'EVERYDAY RUNNER',description:'Steady, smooth and easy to handle.',scale:[.96,.98,1.04],speed:17,accel:7.5,turn:.88,accent:'#d5e6c8'},{name:'RAIDER 150 FI',tag:'HYPER UNDERBONE',description:'Lightweight, lively and built for a spirited ride.',scale:[.92,1.02,1.08],speed:23,accel:10.5,turn:1.12,accent:'#a9d8d4'}];let selectedModel=0;
 const destinations=[new THREE.Vector3(-15,0,-137),new THREE.Vector3(15,0,-171)];
@@ -156,11 +187,20 @@ function closePause(){paused=false;document.querySelector('#pause').classList.ad
 function startEngine(){if(engineCtx)return;const AudioContext=window.AudioContext||window.webkitAudioContext;if(!AudioContext)return;engineCtx=new AudioContext();engineOsc=engineCtx.createOscillator();engineGain=engineCtx.createGain();const filter=engineCtx.createBiquadFilter();engineOsc.type='sawtooth';engineOsc.frequency.value=42;filter.type='lowpass';filter.frequency.value=260;engineGain.gain.value=.0001;engineOsc.connect(filter);filter.connect(engineGain);engineGain.connect(engineCtx.destination);engineOsc.start()}document.querySelector('#startBtn').onclick=()=>{started=true;document.querySelector('#intro').classList.add('hidden');startEngine();showToast('Follow the road to Mak Cik’s stall')};document.querySelector('#pauseBtn').onclick=()=>openPause(false);document.querySelector('#resumeBtn').onclick=closePause;document.querySelector('#garageBtn').onclick=()=>{const panel=document.querySelector('#garagePanel');if(panel.hidden)openPause(true);else showToast('Paint previewed · save feature coming soon')};document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>setColor(b.dataset.color));document.querySelectorAll('.model-choice').forEach(b=>b.onclick=()=>setModel(b.dataset.model));
 document.querySelectorAll('.hold').forEach(btn=>{const key=btn.dataset.control;const down=e=>{e.preventDefault();controls[key]=true;btn.classList.add('pressed')},up=e=>{if(e)e.preventDefault();controls[key]=false;btn.classList.remove('pressed')};btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointerleave',up);btn.addEventListener('pointercancel',up)});
 const keymap={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};window.addEventListener('keydown',e=>{if(e.code==='Escape'){paused?closePause():openPause();return}if(keymap[e.code]){e.preventDefault();controls[keymap[e.code]]=true}});window.addEventListener('keyup',e=>{if(keymap[e.code])controls[keymap[e.code]]=false});
-function update(dt){if(!started||paused)return;elapsed+=dt;const accelerating=controls.gas,braking=controls.brake;const profile=bikeModels[selectedModel],max=accelerating?profile.speed:0;if(accelerating)speed=Math.min(max,speed+profile.accel*dt);else speed=Math.max(0,speed-(braking?20:3.5)*dt);if(braking)speed=Math.max(0,speed-12*dt);const steer=(controls.left?-1:0)+(controls.right?1:0);yaw+=steer*dt*(.55+speed*.055)*profile.turn;const drift=Math.sin(yaw)*speed*dt;bikeRoot.position.x+=drift;bikeRoot.position.z-=Math.cos(yaw)*speed*dt;bikeRoot.position.x=THREE.MathUtils.clamp(bikeRoot.position.x,-115,110);bikeRoot.position.z=THREE.MathUtils.clamp(bikeRoot.position.z,-260,170);bikeRoot.rotation.y=yaw;tilt=THREE.MathUtils.damp(tilt,-steer*Math.min(speed/20,.75),7,dt);bike.rotation.z=tilt;rearWheel.rotation.x-=speed*dt*1.8;frontWheel.rotation.x-=speed*dt*1.8;
+function update(dt){if(!started||paused)return;elapsed+=dt;
+ // Rain is tied to camera height and falls in local chunks for a lightweight Android effect.
+ for(let i=0;i<rainCount;i++){rainPositions[i*3+1]-=dt*(18+(i%7)*1.8);rainPositions[i*3]=(rainPositions[i*3]-camera.position.x)*.996+camera.position.x;if(rainPositions[i*3+1]<.2)rainPositions[i*3+1]=24+Math.random()*12}
+ rainGeometry.attributes.position.needsUpdate=true;
+ rain.position.set(camera.position.x,0,camera.position.z);
+const accelerating=controls.gas,braking=controls.brake;const profile=bikeModels[selectedModel],max=accelerating?profile.speed:0;if(accelerating)speed=Math.min(max,speed+profile.accel*dt);else speed=Math.max(0,speed-(braking?20:3.5)*dt);if(braking)speed=Math.max(0,speed-12*dt);const steer=(controls.left?-1:0)+(controls.right?1:0);yaw+=steer*dt*(.55+speed*.055)*profile.turn;const drift=Math.sin(yaw)*speed*dt;bikeRoot.position.x+=drift;bikeRoot.position.z-=Math.cos(yaw)*speed*dt;bikeRoot.position.x=THREE.MathUtils.clamp(bikeRoot.position.x,-115,110);bikeRoot.position.z=THREE.MathUtils.clamp(bikeRoot.position.z,-260,170);bikeRoot.rotation.y=yaw;tilt=THREE.MathUtils.damp(tilt,-steer*Math.min(speed/20,.75),7,dt);bike.rotation.z=tilt;rearWheel.rotation.x-=speed*dt*1.8;frontWheel.rotation.x-=speed*dt*1.8;
  for(const car of traffic){car.position.z+=car.userData.speed*dt*60;if(car.position.z>100)car.position.z=-225}
  walkers.forEach((w,i)=>{w.position.x+=Math.sin(elapsed*.35+w.userData.phase)*dt*.18;w.rotation.y=Math.sin(elapsed*.35+w.userData.phase)*.18});
 supporters.forEach((w,i)=>{w.rotation.y=Math.sin(elapsed*.7+w.userData.phase)*.16;const arm=w.children.find(o=>o.geometry&&o.geometry.type==='CylinderGeometry');if(arm&&i%4===0)arm.rotation.z=Math.sin(elapsed*2+w.userData.phase)*.12});
  if(engineCtx&&engineOsc&&engineGain){if(engineCtx.state==='suspended')engineCtx.resume();const now=engineCtx.currentTime;engineOsc.frequency.setTargetAtTime(42+speed*6.1+(accelerating?12:0),now,.08);engineGain.gain.setTargetAtTime(started&&!paused?(speed>0?.018:.012):.0001,now,.12)}
+ const nearPetronas=Math.hypot(bikeRoot.position.x-28,bikeRoot.position.z+38)<7;
+ if(nearPetronas&&speed<1.2&&!refuelling&&!refuelComplete){refuelling=true;refuelProgress=0;attendantArm.visible=true;nozzle.visible=true;fuelStream.visible=true;showToast('Attendant refuelling your motorcycle')}
+ if(refuelling){refuelProgress+=dt;attendant.rotation.y=Math.sin(elapsed*2)*.12;attendantHead.rotation.y=Math.sin(elapsed*1.7)*.15;attendantArm.rotation.z=Math.sin(elapsed*2.5)*.08;fuelStream.scale.y=.78+Math.sin(elapsed*12)*.18;if(refuelProgress>=4){refuelling=false;refuelComplete=true;attendantArm.visible=false;nozzle.visible=false;fuelStream.visible=false;showToast('Refuelling complete · Safe ride!')}}
+ if(!nearPetronas&&!refuelling)refuelComplete=false;
  if(mission<2&&distTo(destinations[mission])<5.2){if(mission===0){mission=1;showToast('Order picked up! Blue house, down the road.')}else{mission=2;money+=45;updateMoney();showToast('Delivered! RM 45 added to your wallet.')}}refreshMission();
 }
 const look=new THREE.Vector3(),desired=new THREE.Vector3();function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-(frame.last||now))/1000,.04);frame.last=now;update(dt);const forward=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw));desired.set(bikeRoot.position.x-forward.x*7,4.7,bikeRoot.position.z-forward.z*7+0);camera.position.lerp(desired,1-Math.exp(-3.3*dt));look.set(bikeRoot.position.x+forward.x*5,1.1,bikeRoot.position.z+forward.z*5);camera.lookAt(look);camera.fov=THREE.MathUtils.damp(camera.fov,54+speed*.33,2,dt);camera.updateProjectionMatrix();composer.render()}requestAnimationFrame(frame);
